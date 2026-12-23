@@ -1,7 +1,8 @@
 <!-- Thanks to https://zhconvert.org's Chinese (China) converter ! -->
 
 <img src="https://user-images.githubusercontent.com/26399680/47980314-0e3f1700-e102-11e8-8857-e3436ecc8beb.png" alt="logo" width="140" height="140" align="right">
-# 本fork完全由ai构建
+
+# 本fork完全由ai构建,与[https://github.com/NachoZz0/RevivedUnblockInstaller](https://github.com/NachoZz0/RevivedUnblockInstaller)配套使用
 
 # UnblockNeteaseMusic
 
