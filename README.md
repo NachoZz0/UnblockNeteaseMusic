@@ -15,6 +15,68 @@
 - 为请求增加 `X-Real-IP` 参数解锁海外限制，支持指定网易云服务器 IP，支持设置上游 HTTP / HTTPS 代理
 - 完整的流量代理功能 (HTTP / HTTPS)，可直接作为系统代理 (同时支持 PAC)
 
+## 本 Fork 新增：qijieya 音源
+
+本 Fork 基于 [UnblockNeteaseMusic/server](https://github.com/UnblockNeteaseMusic/server) 的 `enhanced` 分支，额外适配了 [祈杰のMeting-API](https://api.qijieya.cn/meting/)。
+
+| 项目 | 说明 |
+| --- | --- |
+| 音源代号 | `qijieya` |
+| 默认启用 | 否，需通过 `-o qijieya` 或 API 参数显式指定 |
+| 接口 | `https://api.qijieya.cn/meting/?server=netease&type=url&id=<歌曲 ID>&br=<码率>` |
+| 默认音质 | `320` |
+| 无损音质 | 设置 `ENABLE_FLAC=true` 后优先请求 `br=2000`（FLAC）；音源没有无损时由接口自行回退 |
+| 额外依赖 | 无需 Cookie 或外部命令 |
+| 实现位置 | [`src/provider/qijieya.js`](./src/provider/qijieya.js) |
+
+### 使用示例
+
+```bash
+# 仅使用 qijieya
+node app.js -o qijieya
+
+# 与其它音源一起使用
+node app.js -o qijieya kugou bodian migu ytdlp
+
+# 优先请求 FLAC（Linux / macOS）
+ENABLE_FLAC=true node app.js -o qijieya
+```
+
+Windows PowerShell：
+
+```powershell
+$env:ENABLE_FLAC = "true"
+node app.js -o qijieya
+
+# 严格按 -o 的顺序查询（默认会并发查询候选音源）
+$env:FOLLOW_SOURCE_ORDER = "true"
+node app.js -o qijieya kugou bodian migu ytdlp
+```
+
+作为依赖库调用：
+
+```javascript
+const match = require('@unblockneteasemusic/server');
+
+match(1969519579, ['qijieya']).then(console.log);
+```
+
+### 构建与验证
+
+```bash
+corepack enable
+yarn install --immutable
+yarn build
+```
+
+`node app.js` 默认使用 `precompiled/` 中的构建产物；修改源码后需重新执行 `yarn build`，或设置 `DEVELOPMENT=true` 直接运行源码。
+
+```bash
+node --test src/provider/qijieya.test.js
+```
+
+`qijieya` 使用第三方公共接口，服务可用性、版权范围与最终返回音质由接口提供方控制。Windows 本地构建可通过配套的 [RevivedUnblockInstaller Fork](https://github.com/NachoZz0/RevivedUnblockInstaller) 导入并安装。
+
 ## 运行
 
 ### 直接打开可运行文件
@@ -217,8 +279,10 @@ node app.js -o bilibili ytdlp
 | B 站音乐                    | `bilibili`  |          |                                                                                                                       |
 | B 站音乐                    | `bilivideo` |          | 在大陆地区外的IP地址可能查询不到某些版权视频（如索尼音乐上传的MV等）                                                  |
 | 第三方网易云 API            | `pyncmd`    |          |                                                                                                                       |
+| 祈杰 Meting-API             | `qijieya`   |          | 通过第三方公共接口解析网易云音乐；默认请求 320kbps，开启 `ENABLE_FLAC=true` 时优先请求 FLAC。                         |
 
 - 支持 `pyncmd` 的 API 服务由 GD studio <https://music.gdstudio.xyz> 提供。
+- `qijieya` 使用 [祈杰のMeting-API](https://api.qijieya.cn/meting/)；公共接口的可用性和返回音质由服务提供方控制。
 
 ### 环境变量
 

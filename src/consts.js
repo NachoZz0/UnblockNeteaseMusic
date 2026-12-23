@@ -12,6 +12,7 @@ const PROVIDERS = {
 	bilibili: require('./provider/bilibili'),
 	bilivideo: require('./provider/bilivideo'),
 	pyncmd: require('./provider/pyncmd'),
+	qijieya: require('./provider/qijieya'),
 };
 
 module.exports = {
